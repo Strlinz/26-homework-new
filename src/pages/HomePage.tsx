@@ -5,7 +5,6 @@ import ProjectCard from '../components/ProjectCard';
 import SearchBar from '../components/SearchBar';
 import { usePoints } from '../context/PointsContext';
 import { getRarityStyle } from '../context/points';
-import { useTheme } from '../hooks/useTheme';
 
 const HomePage: React.FC = () => {
   const {
@@ -15,7 +14,6 @@ const HomePage: React.FC = () => {
     allBadges,
     resetPoints,
   } = usePoints();
-  const { toggleTheme, isDark } = useTheme();
 
   const totalProjects = projects.length;
   const completedCount = completedProjects.length;
@@ -25,9 +23,9 @@ const HomePage: React.FC = () => {
   const nextProject = projects.find((p) => !completedProjects.includes(p.id));
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <div className="min-h-screen bg-white text-gray-900">
       {/* Header */}
-      <header className="bg-black text-white dark:bg-gray-900 shadow-sm sticky top-0 z-10">
+      <header className="bg-black text-white shadow-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
           <Link to="/" className="text-2xl font-bold hover:text-gray-300 transition-colors">
             商务数据分析教学
@@ -60,13 +58,6 @@ const HomePage: React.FC = () => {
             >
               ⚔️ 挑战
             </Link>
-            <button
-              onClick={toggleTheme}
-              aria-label="切换主题"
-              className="text-sm px-3 py-1 rounded-md bg-gray-800 hover:bg-gray-700 transition-colors whitespace-nowrap"
-            >
-              {isDark ? '☀️ 亮色' : '🌙 暗色'}
-            </button>
           </nav>
         </div>
       </header>
@@ -412,12 +403,11 @@ const HomePage: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-black text-gray-400 dark:bg-gray-900 border-t border-gray-800 py-6 mt-12">
+      <footer className="bg-black text-gray-400 border-t border-gray-800 py-6 mt-12">
         <div className="container mx-auto px-4 text-center text-sm">
           <p className="mb-2">商务数据分析教学内容 © 2026 · 持续补充中</p>
           <p className="text-xs text-gray-500">
-            当前主题：{isDark ? '🌙 暗色模式' : '☀️ 亮色模式'} · 积分：{points} · 完成：
-            {completedCount}/{totalProjects} 项目 · 徽章：{earnedBadges.length}/{allBadges.length}
+            积分：{points} · 完成：{completedCount}/{totalProjects} 项目 · 徽章：{earnedBadges.length}/{allBadges.length}
           </p>
         </div>
       </footer>
