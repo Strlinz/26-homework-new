@@ -200,17 +200,17 @@ const FinalChallenge: React.FC = () => {
   const getOptionClass = (index: number) => {
     if (!showResult) {
       return selectedAnswer === index
-        ? 'border-blue-500 bg-blue-50 dark:bg-blue-950 dark:border-blue-400'
-        : 'border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800';
+        ? 'bg-blue-50 text-gray-900 border-blue-500 dark:bg-blue-950 dark:text-gray-100 dark:border-blue-400'
+        : 'bg-white text-gray-900 border-gray-200 hover:border-gray-400 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700 dark:hover:border-gray-600 dark:hover:bg-gray-800';
     }
 
     if (index === question.correctAnswer) {
-      return 'border-green-500 bg-green-50 dark:bg-green-950 dark:border-green-400';
+      return 'bg-green-50 text-gray-900 border-green-500 dark:bg-green-950 dark:text-gray-100 dark:border-green-400';
     }
     if (index === selectedAnswer && index !== question.correctAnswer) {
-      return 'border-red-500 bg-red-50 dark:bg-red-950 dark:border-red-400';
+      return 'bg-red-50 text-gray-900 border-red-500 dark:bg-red-950 dark:text-gray-100 dark:border-red-400';
     }
-    return 'border-gray-200 dark:border-gray-700 opacity-50';
+    return 'bg-white text-gray-500 border-gray-200 dark:bg-gray-900 dark:text-gray-500 dark:border-gray-700 opacity-50';
   };
 
   return (

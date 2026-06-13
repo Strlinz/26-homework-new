@@ -89,17 +89,17 @@ const QuestionSection: React.FC<QuestionSectionProps> = ({ question, index, onLo
           {!isPractice && question.options && (
             <div className="space-y-3 mb-4">
               {question.options.map((option, optionIndex) => {
-                let optionClass = 'border-gray-200 hover:border-gray-400 hover:bg-gray-50';
+                let optionClass = 'bg-white text-gray-900 border-gray-200 hover:border-gray-400 hover:bg-gray-50';
                 if (showResult) {
                   if (optionIndex === question.correctAnswer) {
-                    optionClass = 'border-green-500 bg-green-50';
+                    optionClass = 'bg-green-50 text-gray-900 border-green-500';
                   } else if (optionIndex === selectedAnswer && optionIndex !== question.correctAnswer) {
-                    optionClass = 'border-red-500 bg-red-50';
+                    optionClass = 'bg-red-50 text-gray-900 border-red-500';
                   } else {
-                    optionClass = 'border-gray-200 opacity-50';
+                    optionClass = 'bg-white text-gray-500 border-gray-200 opacity-50';
                   }
                 } else if (selectedAnswer === optionIndex) {
-                  optionClass = 'border-blue-500 bg-blue-50';
+                  optionClass = 'bg-blue-50 text-gray-900 border-blue-500';
                 }
 
                 return (
